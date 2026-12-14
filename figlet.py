@@ -22,7 +22,9 @@ popular_fonts = [
     "starwars",
 ]
 
-
+def take_input():
+	x = input("Input : ")
+	return x
 def randomizer(data):
 	r = random.choice(data)
 	return r
@@ -32,13 +34,19 @@ def builder(font_type, user_input):
 	print(f.renderText(user_input))
 		
 if len(sys.argv)==1 or len(sys.argv)==3:
-	x = input("Input : ")
 	if len(sys.argv)==1:
+		x = take_input()
 		font_type = randomizer(popular_fonts)
 		result = builder(font_type, x)
 	elif len(sys.argv)==3:
-		font_type = sys.argv[2]
-		result = builder(font_type, x)
+		info = ['-f','--font']
+		if sys.argv[2] in popular_fonts and sys.argv[1] in info:
+			x = take_input()
+			font_type = sys.argv[2]
+			builder(font_type, x)
+		else:
+			print('wrong information passed')
+			sys.exit()
 	
 else:
 	sys.exit()
