@@ -10,7 +10,7 @@ def main():
 	result = gauge(user)
 	print(result)
 
-
+#for converting in rounded percentage
 def convert(fraction):
 	split_index = 0
 	for i in range(len(fraction)):
@@ -26,7 +26,7 @@ def convert(fraction):
 		except (ValueError, ZeroDivisionError):
 			raise
 
-
+#converting percent into string
 def gauge(percentage):
 	if percentage <= 1 :
 		return 'E'
